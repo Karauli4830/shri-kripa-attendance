@@ -162,5 +162,4 @@ if not u:
 
 u.set_password(pw)
 db.session.commit()
- if not u:u=User(employee_code=code,name=os.getenv('OWNER_NAME','Shri Kripa Hyundai Owner'),department='Management',role='owner');u.set_password(pw);db.session.add(u);db.session.commit()
 if __name__=='__main__':app.run(host='0.0.0.0',port=int(os.getenv('PORT','5000')))
