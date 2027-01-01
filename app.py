@@ -80,8 +80,8 @@ lm.login_view = 'login'
 # DEALERSHIP SETTINGS
 # --------------------------------------------------
 
-SITE_LAT = float(os.getenv('SITE_LAT', '19.6972'))
-SITE_LON = float(os.getenv('SITE_LON', '75.0105'))
+SITE_LAT = float(os.getenv('SITE_LAT', '26.5039165'))
+SITE_LON = float(os.getenv('SITE_LON', '76.7415367'))
 RADIUS = float(os.getenv('GEOFENCE_METRES', '100'))
 
 SHIFT_START = '09:30 AM'
