@@ -472,7 +472,7 @@ def mark():
         lon
     )
 
-if dist > RADIUS:
+    if dist > RADIUS:
         return jsonify(
             ok=False,
             error=(
@@ -484,7 +484,7 @@ if dist > RADIUS:
 
     today = india_today()
 
-record = Attendance.query.filter_by(
+    record = Attendance.query.filter_by(
         user_id=current_user.id,
         work_date=today
     ).first()
