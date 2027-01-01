@@ -489,8 +489,7 @@ def mark():
         work_date=today
     ).first()
 
-if action == 'check-in':
-
+    if action == 'check-in':
         if record and record.check_in:
             return jsonify(
                 ok=False,
@@ -498,7 +497,6 @@ if action == 'check-in':
             ), 409
 
     elif action == 'check-out':
-
         if not record or not record.check_in:
             return jsonify(
                 ok=False,
