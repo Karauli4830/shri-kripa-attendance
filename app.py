@@ -1,11 +1,13 @@
 import cloudinary
 import cloudinary.uploader
-cloudinary.config(
-    cloud_name=os.getenv('CLOUDINARY_CLOUD_NAME'),
-    api_key=os.getenv('CLOUDINARY_API_KEY'),
-    api_secret=os.getenv('CLOUDINARY_API_SECRET'),
-    secure=True
-)import os
+import os
+import math
+import base64
+import uuid
+import csv
+import io
+
+import os
 import math
 import base64
 import uuid
@@ -13,6 +15,18 @@ import csv
 import io
 
 from zoneinfo import ZoneInfo
+from datetime import datetime, date
+from functools import wraps
+
+import cloudinary
+import cloudinary.uploader
+
+cloudinary.config(
+    cloud_name=os.getenv('CLOUDINARY_CLOUD_NAME'),
+    api_key=os.getenv('CLOUDINARY_API_KEY'),
+    api_secret=os.getenv('CLOUDINARY_API_SECRET'),
+    secure=True
+)
 from datetime import datetime, date
 from functools import wraps
 
