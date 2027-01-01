@@ -463,7 +463,7 @@ def mark():
             ok=False,
             error='Invalid GPS coordinates.'
         ), 400
-
+app.logger.warning(f"GPS DEBUG: SITE={SITE_LAT},{SITE_LON} PHONE={lat},{lon}")
     dist = distance(
         SITE_LAT,
         SITE_LON,
