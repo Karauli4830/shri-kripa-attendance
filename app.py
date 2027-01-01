@@ -1,5 +1,11 @@
-
-import os
+import cloudinary
+import cloudinary.uploader
+cloudinary.config(
+    cloud_name=os.getenv('CLOUDINARY_CLOUD_NAME'),
+    api_key=os.getenv('CLOUDINARY_API_KEY'),
+    api_secret=os.getenv('CLOUDINARY_API_SECRET'),
+    secure=True
+)import os
 import math
 import base64
 import uuid
@@ -286,37 +292,24 @@ def save_photo(data, tag):
     if len(raw) > 5 * 1024 * 1024:
         raise ValueError('Selfie must be smaller than 5 MB.')
 
-    if 'png' in head:
-        ext = 'png'
-    elif 'webp' in head:
-        ext = 'webp'
-    else:
-        ext = 'jpg'
+    try:
+        result = cloudinary.uploader.upload(
+            io.BytesIO(raw),
+            folder='shri-kripa-attendance/selfies',
+            public_id=f'{tag}_{uuid.uuid4().hex}',
+            resource_type='image'
+        )
 
-    filename = f'{tag}_{uuid.uuid4().hex}.{ext}'
+        photo_url = result.get('secure_url')
 
-    filepath = os.path.join(
-        app.config['UPLOAD_FOLDER'],
-        filename
-    )
+        if not photo_url:
+            raise ValueError('Cloudinary did not return an image URL.')
 
-    with open(filepath, 'wb') as file:
-        file.write(raw)
+        return photo_url
 
-    return filename
-
-
-# --------------------------------------------------
-# TEMPLATE SETTINGS
-# --------------------------------------------------
-
-@app.context_processor
-def settings():
-    return {
-        'geofence': int(RADIUS),
-        'shift_start': SHIFT_START,
-        'shift_end': SHIFT_END
-    }
+    except Exception as error:
+        app.logger.exception('Cloudinary selfie upload failed')
+        raise ValueError('Selfie upload failed. Please try again.')
 
 
 # --------------------------------------------------
