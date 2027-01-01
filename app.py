@@ -463,7 +463,8 @@ def mark():
             ok=False,
             error='Invalid GPS coordinates.'
         ), 400
-app.logger.warning(f"GPS DEBUG: SITE={SITE_LAT},{SITE_LON} PHONE={lat},{lon}")
+    app.logger.warning(f"GPS DEBUG: SITE={SITE_LAT},{SITE_LON} PHONE={lat},{lon}")
+
     dist = distance(
         SITE_LAT,
         SITE_LON,
@@ -471,7 +472,7 @@ app.logger.warning(f"GPS DEBUG: SITE={SITE_LAT},{SITE_LON} PHONE={lat},{lon}")
         lon
     )
 
-    if dist > RADIUS:
+if dist > RADIUS:
         return jsonify(
             ok=False,
             error=(
@@ -483,12 +484,12 @@ app.logger.warning(f"GPS DEBUG: SITE={SITE_LAT},{SITE_LON} PHONE={lat},{lon}")
 
     today = india_today()
 
-    record = Attendance.query.filter_by(
+record = Attendance.query.filter_by(
         user_id=current_user.id,
         work_date=today
     ).first()
 
-    if action == 'check-in':
+if action == 'check-in':
 
         if record and record.check_in:
             return jsonify(
