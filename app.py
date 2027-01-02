@@ -859,9 +859,13 @@ def export():
 # OWNER: VIEW ATTENDANCE SELFIES
 # --------------------------------------------------
 
+
 @app.route('/owner/photo/<path:name>')
 @owner_only
 def photo(name):
+
+    if name.startswith('https://res.cloudinary.com/'):
+        return redirect(name)
 
     return send_from_directory(
         app.config['UPLOAD_FOLDER'],
