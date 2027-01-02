@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="panel">
+    <h1>My Attendance Reports</h1>
+
+    <div class="tablewrap">
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>In</th>
+                <th>Out</th>
+                <th>GPS</th>
+                <th>Selfie</th>
+            </tr>
+
+            {% for r in rows %}
+            <tr>
+                <td>{{ r.work_date }}</td>
+
+                <td>{{ r.check_in.strftime('%I:%M %p') if r.check_in else '—' }}</td>
+
+                <td>{{ r.check_out.strftime('%I:%M %p') if r.check_out else '—' }}</td>
+
+                <td>
+                    {% if r.in_lat %}
+                    <a target="_blank" href="https://maps.google.com/?q={{r.in_lat}},{{r.in_lon}}">In map</a>
+                    {% endif %}
+
+                    {% if r.out_lat %}
+                    <a target="_blank" href="https://maps.google.com/?q={{r.out_lat}},{{r.out_lon}}">Out map</a>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if r.in_photo %}
+                    <a target="_blank" href="{{url_for('photo',name=r.in_photo)}}">In</a>
+                    {% endif %}
+
+                    {% if r.out_photo %}
+                    <a target="_blank" href="{{url_for('photo',name=r.out_photo)}}">Out</a>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="5">No attendance records found.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+
+{% endblock %}
