@@ -91,7 +91,24 @@ app.config.update(
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
 db = SQLAlchemy(app)
+class Company(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
 
+    name = db.Column(
+        db.String(150),
+        unique=True,
+        nullable=False
+    )
+
+    active = db.Column(
+        db.Boolean,
+        default=True
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow
+    )
 lm = LoginManager(app)
 lm.login_view = 'login'
 
