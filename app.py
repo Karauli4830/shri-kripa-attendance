@@ -770,7 +770,20 @@ def reports():
         start=start,
         end=end
     )
+@app.route('/employee/reports')
+@login_required
+def employee_reports():
 
+    rows = Attendance.query.filter(
+        Attendance.user_id == current_user.id
+    ).order_by(
+        Attendance.work_date.desc()
+    ).all()
+
+    return render_template(
+        'employee_reports.html',
+        rows=rows
+    )
 
 # --------------------------------------------------
 # OWNER: EXPORT ATTENDANCE CSV
